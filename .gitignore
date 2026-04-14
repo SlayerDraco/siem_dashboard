@@ -4,6 +4,9 @@ key.txt
 # Elasticsearch
 elasticsearch-*/
 
+# GeoIP data
+infra/geoip/
+
 # Infra binaries
 *.zip
 *.tar
@@ -20,3 +23,4 @@ __pycache__/
 # Env
 .env
 .env.local
+
