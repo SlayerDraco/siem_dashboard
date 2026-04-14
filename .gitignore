@@ -1,0 +1,22 @@
+# Secrets
+key.txt
+
+# Elasticsearch
+elasticsearch-*/
+
+# Infra binaries
+*.zip
+*.tar
+*.tar.gz
+
+# Node
+node_modules/
+.next/
+
+# Python
+venv/
+__pycache__/
+
+# Env
+.env
+.env.local

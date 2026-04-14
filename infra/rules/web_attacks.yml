@@ -1,0 +1,40 @@
+id: web_application_attack
+name: Web Application Attack Detected
+description: Detected web attack signatures including SQL injection, XSS, path traversal, and scanner activity
+author: SIEM Platform
+severity: high
+status: stable
+mitre_techniques:
+  - T1190
+tags:
+  - web
+  - attack
+  - injection
+type: simple
+conditions:
+  event_type: http_attack
+references:
+  - https://attack.mitre.org/techniques/T1190/
+
+---
+
+id: web_scanner
+name: Web Scanner / Reconnaissance
+description: Automated scanning of web application endpoints
+author: SIEM Platform
+severity: medium
+status: stable
+mitre_techniques:
+  - T1595
+  - T1595.003
+tags:
+  - web
+  - scanner
+  - recon
+type: threshold
+conditions:
+  event_type: network_scan
+threshold:
+  count: 20
+  window_seconds: 60
+  group_by: source_ip

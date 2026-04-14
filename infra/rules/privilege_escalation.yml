@@ -1,0 +1,38 @@
+id: privilege_escalation_sudo
+name: Privilege Escalation via Sudo
+description: User executed a command via sudo, indicating potential privilege escalation
+severity: medium
+mitre_techniques:
+  - T1548.003
+tags:
+  - sudo
+  - privilege_escalation
+type: simple
+conditions:
+  event_type: privilege_escalation
+references:
+  - https://attack.mitre.org/techniques/T1548/003/
+
+---
+
+id: brute_force_then_success
+name: Brute Force Succeeded - Possible Account Compromise
+description: Multiple authentication failures followed by a successful login from the same IP
+severity: critical
+mitre_techniques:
+  - T1110
+  - T1078
+tags:
+  - ssh
+  - brute_force
+  - account_compromise
+type: sequence
+sequence:
+  - event_type: auth_failure
+    count: 3
+  - event_type: auth_success
+window_seconds: 600
+group_by: source_ip
+references:
+  - https://attack.mitre.org/techniques/T1110/
+  - https://attack.mitre.org/techniques/T1078/

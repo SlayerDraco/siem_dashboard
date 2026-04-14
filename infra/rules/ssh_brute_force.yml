@@ -1,0 +1,23 @@
+id: ssh_brute_force
+name: SSH Brute Force Attack
+description: Multiple SSH authentication failures from the same source IP within a short time window
+author: SIEM Platform
+severity: high
+status: stable
+mitre_techniques:
+  - T1110
+  - T1110.001
+tags:
+  - ssh
+  - brute_force
+  - authentication
+type: threshold
+conditions:
+  event_type: auth_failure
+  destination_port: 22
+threshold:
+  count: 5
+  window_seconds: 300
+  group_by: source_ip
+references:
+  - https://attack.mitre.org/techniques/T1110/
